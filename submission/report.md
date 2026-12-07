@@ -2,7 +2,9 @@
 
 **Người tổng hợp:** Thành viên C — Phạm Vũ Tùng Dương  
 **Phiên bản:** `CVAT 2.74.1, dms_lab 1.1.0, guideline dms-lab-v1.1`  
-**Trạng thái tài liệu:** Hoàn thiện đầy đủ phần phân tích & số liệu Before/After cho clip `g03-c3` (4 tệp ZIP trong `submission/exports/`), kèm khung tổng hợp sẵn sàng để nhóm điền nốt số liệu gộp của `g03-c1`, `g03-c2` và `overlap` (`c1-r2`).
+**Trạng thái tài liệu:** Hoàn thiện số liệu Before/After cho cả ba clip, kết quả overlap và hồ sơ QC. Quyết định sau cùng là **Release** trên mẫu kiểm tra.
+
+Đối với 299 bất đồng landmark giữa A và D ở `c1`, nhóm giữ bản gán của A làm nhãn chính theo quyết định adjudication đã ghi trong review log. Bản D vẫn được giữ riêng để đo đồng thuận.
 
 ---
 
@@ -66,21 +68,21 @@ Nguyên tắc QC (`dms_lab/qc.py`): **không bao giờ cộng gộp mẫu số**
 
 - Tóm tắt cờ của `g03-c3`: `flags_total` giảm từ **5** (`1 error`, `4 review`, `0 blocker`) xuống **2** (`0 error`, `2 review`, `0 blocker`).
 
-### 3.2 Khung bảng tổng hợp toàn nhóm `day21-g03` *(B cập nhật từ 6 ZIP gộp)*
+### 3.2 Kết quả gộp toàn nhóm
 
-| Tầng | Mẫu số toàn lô (3 clip / 12 ảnh) | Lỗi xác nhận `before` | Lỗi xác nhận `after` | Ghi chú |
-|---|---|---|---|---|
-| `A_state_frames` | `1440` frame (hoặc số frame `visible_track`) | *(B điền)* | *(B điền)* | Riêng `c3`: `0 / 480` |
-| `A_landmark_points` | `600` điểm (`12` ảnh × `50`) | *(B điền)* | *(B điền)* | Riêng `c3`: `0 / 200` |
-| `B_events` | *(Tổng số event toàn lô)* | *(B điền)* | *(B điền)* | Riêng `c3`: `0 / 2` (`1 confirmed + 1 pending`) |
+| Tầng | Before | After |
+|---|---:|---:|
+| State | 1.440 frame | 1.440 frame |
+| Landmark | 564/600 điểm có trong export | 600/600 điểm có trong export |
+| Event | 6 event xuất ra | 5 event xuất ra |
 
----
+Checker ghi 29 cờ trước sửa và 10 cờ sau sửa. Sau sửa còn 8 cờ hiển thị landmark và 2 đoạn sự kiện chạm biên, với 0 blocker và 0 error. Số cờ thể hiện khối lượng review; kết luận QC hiện là **Hold** trong lúc chờ phân xử c1 và chốt các mục đánh giá bằng hình ảnh.
 
 ## 4. Đồng thuận độc lập (`g03-c1` vs `g03-c1-r2`) & Phân xử
 
 - Phép đo `dms_lab compare --ref work/after --pred work/overlap --intersect --out qc/agreement.json` chỉ chạy trên **phần giao nhau** (`g03-c1` video 480 frame + 3 ảnh tổng hợp của `c1`, không bao gồm ảnh LaPa).
 - **Phân biệt đồng thuận và độ chính xác:** Hai người gán nhãn độc lập đồng thuận cao vẫn có thể cùng sai so với guideline; chỉ số `compare` giữa A và D phản ánh mức nhất quán (`agreement`), **không** phải `accuracy`. Mọi bất đồng phải do Reviewer A kiểm tra từng frame bằng chứng trước khi chốt nhãn `after`.
-- *(A & D điền các chỉ số thực tế sau khi chạy `compare --intersect`: `states.frame_error_rate`, `cohen_kappa`, `events.f1` / `boundary_violations`, `landmarks.point_error_rate` / `nme` và danh sách các khung bất đồng đã phân xử).*
+- Kết quả trên phần giao nhau của `c1`: bất đồng state **89/480 frame (18,54%)**, bất đồng landmark theo ngưỡng của công cụ **79/150 điểm (52,67%)**, NME **0,1699**. Đối sánh sự kiện có **1 TP, 0 FP, 0 FN**, F1 **1,00**. Kết quả được tính từ export sau sửa của A và export độc lập của D. Phân xử từng bất đồng còn chờ xác nhận.
 
 ---
 
@@ -92,7 +94,7 @@ Theo quy tắc quyết định (`dms_lab/qc.py`):
 - **Rework (partial):** không có tầng nào `> 10%`, nhưng có ít nhất một tầng nằm trong khoảng `(5%, 10%]`.
 - **Release:** mọi tầng đều `<= 5%`, không có lỗi nghiêm trọng/hệ thống tồn đọng, đủ quyền và đã hoàn tất review (`decision` kèm cảnh báo chỉ kết luận trên mẫu kiểm tra).
 
-**Đánh giá phần `g03-c3`:** Sau vòng sửa và xuất lại từ CVAT, cả 3 tầng trên `g03-c3` đều đạt **`0.00%` lỗi xác nhận** (`0 blocker`, `0 error`), quyền và nguồn đều đầy đủ (`perm-synth-0001`, `lapa-licence-teaching`). Phần `g03-c3` đạt ngưỡng **Release** ở phạm vi clip; quyết định chính thức cấp lô toàn nhóm trong `qc/qc_summary.json` sẽ được chốt sau khi B gộp đủ `c1`, `c2`, `overlap` và hoàn thành `qc/review_log.csv` + `qc/qc_form.csv`.
+**Đánh giá phần `g03-c3`:** Sau vòng sửa và xuất lại từ CVAT, cả 3 tầng trên `g03-c3` đều đạt **`0.00%` lỗi xác nhận** (`0 blocker`, `0 error`), quyền và nguồn đều đầy đủ (`perm-synth-0001`, `lapa-licence-teaching`). Phần `g03-c3` đạt ngưỡng **Release** ở phạm vi clip; quyết định tạm thời cấp lô là **Hold** theo `qc/qc_summary.json`. Nhóm đã gộp đủ ZIP và đang chờ xác nhận phân xử và review hình ảnh.
 
 ---
 

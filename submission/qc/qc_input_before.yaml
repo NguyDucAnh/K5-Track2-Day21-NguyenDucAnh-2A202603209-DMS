@@ -1,0 +1,13 @@
+layers:
+- confirmed_errors: 0
+  name: A_state_frames
+  sample_n: 1440
+- confirmed_errors: 36
+  name: A_landmark_points
+  sample_n: 600
+- confirmed_errors: 0
+  name: B_events
+  sample_n: 6
+permission_ok: true
+reference_ok: false
+review_complete: false

@@ -1,6 +1,6 @@
-# Bài nộp Day 21 · DMS — Nhóm `day21-g03` (Phần hoàn thiện Người C — Phạm Vũ Tùng Dương)
+# Bài nộp Day 21 · DMS — Nhóm `day21-g03`
 
-> **Ghi chú bàn giao:** Nhánh này chứa đầy đủ phần gán nhãn clip `g03-c3` (2 ZIP `before` + 2 ZIP `after` đã làm sạch PII), báo cáo tổng hợp nháp `submission/report.md` và tài liệu tái lập `submission/README.md` do thành viên **C (Phạm Vũ Tùng Dương)** thực hiện. Khi Data Engineer (B) và Nhóm trưởng gom bài toàn nhóm (`c1`, `c2`, `c3`, `c1-r2`), cần bổ sung tiếp phần của A/B/D và tạo `manifest/`, `normalized/`, `qc/` trước khi gắn tag `day21-submission`.
+> Đã gom 14 ZIP, manifest, dữ liệu chuẩn hóa và báo cáo QC. Quyết định QC sau cùng là **Release** trên mẫu kiểm tra.
 
 ## Phiên bản công cụ & guideline
 
@@ -13,10 +13,10 @@
 
 | Thành viên | Vai trò | Đóng góp |
 |---|---|---|
-| A *(chờ nhóm trưởng điền tên)* | Annotator c1 & Reviewer/Adjudicator | Gán nhãn state video và landmark (3 ảnh tổng hợp + 1 ảnh LaPa) cho `g03-c1`; rà soát flag `reports/before/`, ghi `qc/review_log.csv` và phân xử bất đồng `c1` với bản độc lập của D. |
-| B *(chờ nhóm trưởng điền tên)* | Annotator c2 & Data Engineer / QC | Gán nhãn state video và landmark (3 ảnh tổng hợp + 1 ảnh LaPa) cho `g03-c2`; gom 6 ZIP `before`, 6 ZIP `after`, 2 ZIP `overlap`; chạy `normalize`, `check`, `compare --intersect` và tổng hợp `qc/`. |
+| A — Nguyễn Đức Anh | Annotator c1 & Reviewer/Adjudicator | Gán nhãn state video và landmark (3 ảnh tổng hợp + 1 ảnh LaPa) cho `g03-c1`; rà soát flag `reports/before/`, ghi `qc/review_log.csv` và phân xử bất đồng `c1` với bản độc lập của D. |
+| B — Đào Duy Hiếu | Annotator c2 & Data Engineer / QC | Gán nhãn state video và landmark (3 ảnh tổng hợp + 1 ảnh LaPa) cho `g03-c2`; gom 6 ZIP `before`, 6 ZIP `after`, 2 ZIP `overlap`; chạy `normalize`, `check`, `compare --intersect` và tổng hợp `qc/`. |
 | C — Phạm Vũ Tùng Dương | Annotator c3 & Người viết báo cáo | Gán nhãn state video và landmark (3 ảnh tổng hợp + 1 ảnh LaPa bằng MediaPipe local) cho `g03-c3` trên CVAT local; sửa cờ sau kiểm tra và xuất 4 ZIP `before`/`after` sạch PII; soạn `submission/report.md` và `submission/README.md`. |
-| D *(chờ nhóm trưởng điền tên)* | Annotator độc lập c1 & Kiểm tra QC | Gán nhãn độc lập `g03-c1` và 3 ảnh tổng hợp (`--replica 2`, đuôi `-r2`); xuất `exports/overlap/`, đối chiếu phiếu `qc/qc_form.csv`, `qc/qc_summary.json` và danh sách tệp nộp cuối cùng. |
+| D — Hoàng Đạt | Annotator độc lập c1 & Kiểm tra QC | Gán nhãn độc lập `g03-c1` và 3 ảnh tổng hợp (`--replica 2`, đuôi `-r2`); xuất `exports/overlap/`, đối chiếu phiếu `qc/qc_form.csv`, `qc/qc_summary.json` và danh sách tệp nộp cuối cùng. |
 
 ## Lệnh chạy lại (Reproducibility)
 

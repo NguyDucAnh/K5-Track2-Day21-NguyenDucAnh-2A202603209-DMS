@@ -205,3 +205,43 @@ Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
 - `pytest -q` đạt 84 test, bỏ qua một test khi bật UTF-8 bằng `PYTHONUTF8=1`. Lượt trước khi bật UTF-8 lỗi đọc HTML tiếng Việt bằng CP1252.
 - `demo rehearse --mode offline` đạt với fixture tổng hợp.
 
+
+## Kiểm tra phần bàn giao nhóm g03 ngày 07/12/2026
+
+- Với Python UTF-8, pytest đạt 84 test và bỏ qua 1 test. Diễn tập offline đạt.
+- Kiểm tra 6 ZIP before bao phủ 3 clip và 12 ảnh. Kết quả có 29 cờ và 0 blocker.
+- Kiểm tra after của A và C có 3 cờ review, 0 blocker. Lượt này còn thiếu 2 ZIP after của B.
+- Đã chạy compare trên phần giao nhau của c1 sau sửa và c1 replica 2.
+
+
+## Kiểm tra đủ 6 ZIP after nhóm g03
+
+- Before có 29 cờ. After có 9 cờ (0 blocker, 4 error, 5 review), bao phủ 1.440 frame và 600 điểm trên 12 ảnh.
+- Đã chạy lại compare trên phần giao nhau của c1 và replica 2.
+- Pytest đạt 84 test, bỏ qua 1 test với Python UTF-8. Diễn tập offline đạt.
+
+
+## Kiểm tra gói nộp g03 ngày 08/12/2026
+
+- Chạy lại normalize/check từ ZIP và manifest trong gói nộp. Before có 29 cờ. After có 10 cờ review, 0 error và 0 blocker.
+- QC tạm thời Hold, chờ phân xử c1 và hoàn tất review.
+- Pytest đạt 84 test, bỏ qua 1 test với Python UTF-8. Diễn tập offline đạt.
+
+
+## Rà soát phiếu QC ngày 08/12/2026
+
+- Điền 15/54 mục có bằng chứng từ manifest, bảng chuẩn hóa và báo cáo. Các mục cần đối chiếu hình ảnh còn chờ review.
+- Với Python UTF-8, pytest đạt 84 test và bỏ qua 1 test. Diễn tập offline đạt.
+
+
+## Review hình ảnh ngày 08/12/2026
+
+- Đối chiếu video tổng hợp và ghi quyết định cho 18 dòng bất đồng state của c1. Hai cờ sự kiện chạm biên của c1 và c3 được review; giữ pending.
+- Diễn tập offline đạt. Pytest với thư mục tạm mặc định gặp lỗi quyền ghi. Chạy lại với thư mục tạm trong workspace đạt 74 test, bỏ qua 1 test, 10 test acquire dừng vì yêu cầu thư mục dữ liệu nằm ngoài Git worktree.
+
+
+## Kiểm tra sau khi sửa landmark c2 ngày 08/12/2026
+
+- Xác minh 12 điểm sống mũi ở trạng thái visible trên CVAT và xuất lại ZIP. Kiểm tra gộp: 7 cờ review, 0 error, 0 blocker.
+- Pytest với thư mục tạm trong workspace và bỏ qua test_acquire.py đạt 66 test, bỏ qua 1 test. Diễn tập offline đạt. Nhóm test acquire vẫn cần thư mục tạm ghi được ngoài Git worktree.
+
