@@ -196,3 +196,12 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Chuẩn bị gói g03 trên Windows ngày 07/12/2026
+
+- Cài thư viện vào `.venv` và FFmpeg Essentials qua WinGet ở phạm vi người dùng.
+- `prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21` đạt. Cả ba video có 480 frame CFR, manifest không có lỗi.
+- `preflight --cvat off` đạt 24 kiểm tra, 0 FAIL và 0 WARN.
+- `pytest -q` đạt 84 test, bỏ qua một test khi bật UTF-8 bằng `PYTHONUTF8=1`. Lượt trước khi bật UTF-8 lỗi đọc HTML tiếng Việt bằng CP1252.
+- `demo rehearse --mode offline` đạt với fixture tổng hợp.
+
